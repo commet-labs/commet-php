@@ -19,6 +19,7 @@ class Commet
         int $retries = 3,
         bool $telemetry = true,
         bool $debug = false,
+        ?string $baseUrl = null,
     ) {
         if ($apiKey === '') {
             throw new \InvalidArgumentException('Commet SDK: API key is required');
@@ -28,7 +29,7 @@ class Commet
             throw new \InvalidArgumentException('Commet SDK: Invalid API key format. Expected prefix ck_ or rk_');
         }
 
-        $http = new HttpClient($apiKey, $apiVersion, $timeout, $retries, $telemetry, $debug);
+        $http = new HttpClient($apiKey, $apiVersion, $timeout, $retries, $telemetry, $debug, baseUrl: $baseUrl);
 
         $this->initResources($http);
 
