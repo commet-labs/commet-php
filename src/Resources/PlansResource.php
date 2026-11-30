@@ -72,8 +72,8 @@ class PlansResource
         string $publishAs,
         ?string $move = null,
         ?array $changes = null,
-        ?bool $preview = null,
         ?string $experimentCode = null,
+        ?bool $preview = null,
         ?string $idempotencyKey = null,
     ): PlanDraftPublication {
         $response = $this->http->post(
@@ -82,8 +82,8 @@ class PlansResource
                 "publish_as" => $publishAs,
                 "move" => $move,
                 "changes" => $changes,
-                "preview" => $preview,
                 "experiment_code" => $experimentCode,
+                "preview" => $preview,
             ]),
             idempotencyKey: $idempotencyKey,
         );
@@ -545,20 +545,20 @@ class PlansResource
         string $toVersionId,
         string $effective,
         ?array $subscriptionIds = null,
+        ?string $fromVersionId = null,
         ?array $changes = null,
         ?bool $preview = null,
-        ?string $fromVersionId = null,
         ?string $idempotencyKey = null,
     ): PlanMove {
         $response = $this->http->post(
             "/plans/{$id}/moves",
             HttpClient::buildBody([
                 "subscription_ids" => $subscriptionIds,
+                "from_version_id" => $fromVersionId,
                 "to_version_id" => $toVersionId,
                 "effective" => $effective,
                 "changes" => $changes,
                 "preview" => $preview,
-                "from_version_id" => $fromVersionId,
             ]),
             idempotencyKey: $idempotencyKey,
         );

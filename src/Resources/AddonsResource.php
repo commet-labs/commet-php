@@ -137,10 +137,10 @@ class AddonsResource
      * @return Addon
      */
     public function create(
+        string $consumptionModel,
         string $name,
         int $basePrice,
         string $featureId,
-        string $consumptionModel,
         ?string $description = null,
         ?array $planIds = null,
         ?int $includedUnits = null,
@@ -151,12 +151,12 @@ class AddonsResource
         $response = $this->http->post(
             "/addons",
             HttpClient::buildBody([
+                "consumption_model" => $consumptionModel,
                 "name" => $name,
                 "description" => $description,
                 "base_price" => $basePrice,
                 "feature_id" => $featureId,
                 "plan_ids" => $planIds,
-                "consumption_model" => $consumptionModel,
                 "included_units" => $includedUnits,
                 "overage_rate" => $overageRate,
                 "credit_cost" => $creditCost,

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Commet\Models;
 
-class CreateOfferParamsPhasesItemVariant3PricesItem implements \JsonSerializable
+class CreateOfferParamsPhasesItemPricesItem implements \JsonSerializable
 {
     public function __construct(
         public readonly string $currency,

@@ -49,7 +49,7 @@ class SubscriptionsResource
     }
 
     /**
-     * Activate an add-on on a subscription. Creates the activation invoice and charges a prorated amount for the current billing period; the add-on is active once the payment is confirmed. Without a saved payment method, send successUrl to receive a checkout that charges the activation and saves the method. Rejected with 409 while the add-on is active or an activation of it is still processing. An add-on that the subscription's plan version does not sell is rejected with addon_unavailable.
+     * Activate an add-on on a subscription. Creates the activation invoice and charges a prorated amount for the current billing period; the add-on is active once the payment is confirmed. Send successUrl to receive, when there is no saved payment method or it is declined, a checkout that charges the activation and saves the method. Rejected with 409 while the add-on is active or an activation of it is still processing. An add-on that the subscription's plan version does not sell is rejected with addon_unavailable.
      * @return SubscriptionAddon
      */
     public function activateAddon(
@@ -153,7 +153,7 @@ class SubscriptionsResource
     }
 
     /**
-     * Top up a balance subscription. Creates the top-up invoice and charges the customer's payment method for the amount plus tax. Once the payment is confirmed, adds the amount to the subscription's purchased balance (after paying back any overage owed on the plan balance), marks the invoice paid and emits `balance.topped_up`. Purchased balance is spent after the plan balance and is kept until the subscription ends. Without a saved payment method, send successUrl to receive a checkout that charges the top-up and saves the method. Rejected with 400 when the subscription is not on a balance plan, its plan has top-ups turned off, or the amount is below the effective minimum: the plan's minimum top-up in the subscription currency, raised to the currency's minimum charge.
+     * Top up a balance subscription. Creates the top-up invoice and charges the customer's payment method for the amount plus tax. Once the payment is confirmed, adds the amount to the subscription's purchased balance (after paying back any overage owed on the plan balance), marks the invoice paid and emits `balance.topped_up`. Purchased balance is spent after the plan balance and is kept until the subscription ends. Send successUrl to receive, when there is no saved payment method or it is declined, a checkout that charges the top-up and saves the method. Rejected with 400 when the subscription is not on a balance plan, its plan has top-ups turned off, or the amount is below the effective minimum: the plan's minimum top-up in the subscription currency, raised to the currency's minimum charge.
      * @return BalanceTopup
      */
     public function topupBalance(
@@ -179,7 +179,7 @@ class SubscriptionsResource
     }
 
     /**
-     * Cancel immediately or at period end and return the updated subscription.
+     * Cancel immediately or at period end and return the updated subscription. When the plan's group has a default free plan, a paid subscription moves to that plan instead of ending: now when `immediate` is true, otherwise at the end of the period or trial as a scheduled plan change that `POST /subscriptions/{id}/uncancel` undoes. The move sends `subscription.plan_change_scheduled` and `subscription.plan_changed` with the `reason` as `cancelReason`, never `subscription.canceled`. Cancelling the default plan itself ends the subscription.
      * @return Subscription
      */
     public function cancel(
@@ -210,21 +210,25 @@ class SubscriptionsResource
      */
     public function changePlan(
         string $id,
-        ?string $newPlanId = null,
         ?string $newBillingInterval = null,
         ?string $successUrl = null,
         ?string $offerId = null,
         ?string $promoCode = null,
+        ?string $newPlanId = null,
+        ?string $planCode = null,
+        ?string $planVersionId = null,
         ?string $idempotencyKey = null,
     ): PlanChange {
         $response = $this->http->post(
             "/subscriptions/{$id}/change-plan",
             HttpClient::buildBody([
-                "new_plan_id" => $newPlanId,
                 "new_billing_interval" => $newBillingInterval,
                 "success_url" => $successUrl,
                 "offer_id" => $offerId,
                 "promo_code" => $promoCode,
+                "new_plan_id" => $newPlanId,
+                "plan_code" => $planCode,
+                "plan_version_id" => $planVersionId,
             ]),
             idempotencyKey: $idempotencyKey,
         );
@@ -265,7 +269,7 @@ class SubscriptionsResource
     }
 
     /**
-     * Purchase a fixed credit pack or choose a whole credit quantity at the subscription plan price and minimum. Creates the purchase invoice, charges the saved payment method and adds the purchased credits once the payment is confirmed. Without a saved payment method, send successUrl to receive a checkout that charges the purchase and saves the method. A credit pack that the subscription's plan version does not sell is rejected with credit_pack_unavailable.
+     * Purchase a fixed credit pack or choose a whole credit quantity at the subscription plan price and minimum. Creates the purchase invoice, charges the saved payment method and adds the purchased credits once the payment is confirmed. Send successUrl to receive, when there is no saved payment method or it is declined, a checkout that charges the purchase and saves the method. A credit pack that the subscription's plan version does not sell is rejected with credit_pack_unavailable.
      * @return CreditGrant
      */
     public function purchaseCredits(
@@ -465,19 +469,23 @@ class SubscriptionsResource
      */
     public function previewChange(
         string $id,
-        string $planId,
         ?string $billingInterval = null,
         ?string $offerId = null,
         ?string $promoCode = null,
+        ?string $planId = null,
+        ?string $planCode = null,
+        ?string $planVersionId = null,
         ?string $idempotencyKey = null,
     ): PreviewChange {
         $response = $this->http->post(
             "/subscriptions/{$id}/preview-change",
             HttpClient::buildBody([
-                "plan_id" => $planId,
                 "billing_interval" => $billingInterval,
                 "offer_id" => $offerId,
                 "promo_code" => $promoCode,
+                "plan_id" => $planId,
+                "plan_code" => $planCode,
+                "plan_version_id" => $planVersionId,
             ]),
             idempotencyKey: $idempotencyKey,
         );
@@ -490,7 +498,7 @@ class SubscriptionsResource
     }
 
     /**
-     * Reactivates a subscription. A past_due subscription retries its outstanding renewal charge (recovering to active on success). A canceled subscription generates a fresh invoice, charges the saved card, and resets the billing period; when that invoice totals zero, for example under an Offer, it is marked paid without a charge and the subscription becomes active at once, still requiring a saved payment method. On a successful charge the subscription becomes active; a declined charge returns an error with a recoveryUrl in the error details that can be sent to the customer to update their card. A canceled subscription may apply an Offer by offerId; past-due recovery cannot.
+     * Reactivates a subscription. A past_due subscription retries its outstanding renewal charge (recovering to active on success). A canceled subscription generates a fresh invoice, charges the saved card, and resets the billing period; when that invoice totals zero, for example under an Offer, it is marked paid without a charge and the subscription becomes active at once, still requiring a saved payment method. On a successful charge the subscription becomes active; a declined charge returns an error with a recoveryUrl in the error details that can be sent to the customer to update their card. A past_due subscription without a payment method returns no_payment_method with the same recoveryUrl. A canceled subscription may apply an Offer by offerId; past-due recovery cannot.
      * @return ReactivatedSubscription
      */
     public function reactivate(
@@ -608,7 +616,7 @@ class SubscriptionsResource
     }
 
     /**
-     * Revert a scheduled cancellation and return the updated subscription. Only works before cancellation takes effect.
+     * Revert a scheduled cancellation and return the updated subscription. Only works before cancellation takes effect. When the cancellation scheduled a move to the group's default plan instead, it reverts that move: the subscription keeps its plan and renews normally.
      * @return Subscription
      */
     public function uncancel(
@@ -653,10 +661,12 @@ class SubscriptionsResource
     }
 
     /**
-     * List all subscriptions. Filter by customer ID or status.
+     * List subscriptions, newest first. Filter by customer ID, status or plan version. Send `limit` or `cursor` to receive them in pages and follow `nextCursor` while `hasMore` is true; without them the response holds every matching subscription, up to 80,000.
      * @return SubscriptionsListResult
      */
     public function list(
+        ?string $cursor = null,
+        ?int $limit = null,
         ?string $customerId = null,
         ?SubscriptionStatus $status = null,
         ?string $planVersionId = null,
@@ -664,6 +674,8 @@ class SubscriptionsResource
         $response = $this->http->get(
             "/subscriptions",
             HttpClient::buildBody([
+                "cursor" => $cursor,
+                "limit" => $limit,
                 "customer_id" => $customerId,
                 "status" => $status?->value,
                 "plan_version_id" => $planVersionId,
@@ -678,7 +690,7 @@ class SubscriptionsResource
     }
 
     /**
-     * Create a subscription for a customer. Commet selects the default price when priceId is omitted. The subscription starts at the base USD price; market and currency are resolved from the buyer's request country when the checkout opens. Without an offer override, Commet applies the price's automatic introductory Offer. Pass offerId to apply an active compatible Offer directly, or cardPromotionId to preselect a card-eligible Promotional Offer for the initial checkout when card promotions are enabled for the organization. For the initial checkout, provider accepts either a processor name or an exact payment connection ID. When the price's free trial requires no payment method, the subscription starts trialing right away with no checkout (checkoutUrl null, hasPaymentMethod false); it cannot be combined with offerId, promoCode, cardPromotionId or provider, and an organization that cannot charge yet receives 403.
+     * Create a subscription for a customer. Commet selects the default price when priceId is omitted. The subscription starts at the base USD price; market and currency are resolved from the buyer's request country when the checkout opens. Without an offer override, Commet applies the price's automatic introductory Offer. Pass offerId to apply an active compatible Offer directly, or cardPromotionId to preselect a card-eligible Promotional Offer for the initial checkout when card promotions are enabled for the organization. For the initial checkout, provider accepts either a processor name or an exact payment connection ID. When the price's free trial requires no payment method, the subscription starts trialing right away with no checkout (checkoutUrl null, hasPaymentMethod false); it cannot be combined with offerId, promoCode, cardPromotionId, provider or paymentMethodTypes, and an organization that cannot charge yet receives 403. When the customer already has a past_due subscription, the 409 error details carry its subscriptionId, its status and, while its renewal is unpaid, a recoveryUrl where the customer can pay it.
      * @param array<string, int>|null $initialSeats
      * @param string[]|null $paymentMethodTypes
      * @return CreatedSubscription
@@ -700,9 +712,9 @@ class SubscriptionsResource
         ?string $promoCode = null,
         ?int $customTrialDays = null,
         ?bool $skipTrial = null,
+        ?string $cardPromotionId = null,
         ?string $planId = null,
         ?string $planCode = null,
-        ?string $cardPromotionId = null,
         ?string $idempotencyKey = null,
     ): CreatedSubscription {
         $response = $this->http->post(
@@ -724,9 +736,9 @@ class SubscriptionsResource
                 "promo_code" => $promoCode,
                 "custom_trial_days" => $customTrialDays,
                 "skip_trial" => $skipTrial,
+                "card_promotion_id" => $cardPromotionId,
                 "plan_id" => $planId,
                 "plan_code" => $planCode,
-                "card_promotion_id" => $cardPromotionId,
             ]),
             idempotencyKey: $idempotencyKey,
         );

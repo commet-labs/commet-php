@@ -19,16 +19,16 @@ class PortalResource
      */
     public function getUrl(
         ?string $email = null,
-        ?string $returnUrl = null,
         ?string $customerId = null,
+        ?string $returnUrl = null,
         ?string $idempotencyKey = null,
     ): PortalAccess {
         $response = $this->http->post(
             "/portal/sessions",
             HttpClient::buildBody([
                 "email" => $email,
-                "return_url" => $returnUrl,
                 "customer_id" => $customerId,
+                "return_url" => $returnUrl,
             ]),
             idempotencyKey: $idempotencyKey,
         );

@@ -18,6 +18,7 @@ final class SubscriptionPlanChangedData
         public readonly float $credit,
         public readonly float $charge,
         public readonly float $totalCharged,
+        public readonly ?string $cancelReason,
     ) {}
 
     /**
@@ -34,6 +35,7 @@ final class SubscriptionPlanChangedData
             credit: $data["credit"],
             charge: $data["charge"],
             totalCharged: $data["totalCharged"],
+            cancelReason: $data["cancelReason"] ?? null,
         );
     }
 }

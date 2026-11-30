@@ -15,7 +15,7 @@ class PromoCodesResource
     ) {}
 
     /**
-     * Retrieve a promo code by its public ID.
+     * Retrieve a promo code by its public ID or by the code customers enter, in any letter case.
      * @return PromoCode
      */
     public function get(
