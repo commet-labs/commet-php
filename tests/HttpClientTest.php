@@ -17,6 +17,19 @@ use Psr\Http\Message\RequestInterface;
 
 class HttpClientTest extends TestCase
 {
+    public function testBaseUrlComesFromTheOptionThenTheEnvironmentThenProduction(): void
+    {
+        $this->assertSame(
+            'http://127.0.0.1:4000',
+            HttpClient::resolveBaseUrl('http://127.0.0.1:4000/ignored', 'http://localhost:3015'),
+        );
+        $this->assertSame('http://localhost:3015', HttpClient::resolveBaseUrl(null, 'http://localhost:3015/'));
+        $this->assertSame('https://commet.co', HttpClient::resolveBaseUrl(null, null));
+
+        $this->expectException(\InvalidArgumentException::class);
+        HttpClient::resolveBaseUrl('localhost:3015', null);
+    }
+
     public function testRequestSerializationPreservesPermissionsAndRequiredNull(): void
     {
         $permissions = new CreateApiKeyParamsPermissions(

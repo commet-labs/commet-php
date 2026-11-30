@@ -14,7 +14,7 @@ use Psr\Http\Message\ResponseInterface;
 
 class HttpClient
 {
-    private const BASE_URL = 'https://commet.co';
+    private const PRODUCTION_BASE_URL = 'https://commet.co';
 
     private const RETRYABLE_STATUS_CODES = [408, 429, 500, 502, 503, 504];
 
@@ -22,7 +22,7 @@ class HttpClient
 
     public const API_VERSION = '2026-08-27';
 
-    private const VERSION = '9.13.0';
+    private const VERSION = '9.14.0';
 
     private const BODY_METHODS = ['POST', 'PUT', 'PATCH'];
 
@@ -49,6 +49,7 @@ class HttpClient
         bool $telemetry = true,
         bool $debug = false,
         ?HandlerStack $handler = null,
+        ?string $baseUrl = null,
     ) {
         $this->telemetryEnabled = $telemetry;
         $this->debug = $debug;
@@ -95,7 +96,7 @@ class HttpClient
         // The trailing slash matters: Guzzle resolves relative endpoints against
         // base_uri per RFC 3986, and a base path without "/" would be dropped.
         $clientConfig = [
-            'base_uri' => self::BASE_URL . '/api/v1/',
+            'base_uri' => self::resolveBaseUrl($baseUrl, getenv('COMMET_BASE_URL') ?: null) . '/api/v1/',
             'timeout' => $timeout,
             'headers' => $headers,
         ];
@@ -536,5 +537,22 @@ class HttpClient
     public static function buildBody(array $params): array
     {
         return array_filter($params, fn(mixed $value) => $value !== null);
+    }
+
+    public static function resolveBaseUrl(?string $configured, ?string $fromEnvironment): string
+    {
+        $value = trim($configured ?? '') !== '' ? trim($configured) : trim($fromEnvironment ?? '');
+        if ($value === '') {
+            return self::PRODUCTION_BASE_URL;
+        }
+
+        $parts = parse_url($value);
+        if ($parts === false || !isset($parts['scheme'], $parts['host'])) {
+            throw new \InvalidArgumentException(
+                sprintf('Commet SDK: baseUrl must be an absolute URL such as http://localhost:3000, got "%s"', $value),
+            );
+        }
+
+        return $parts['scheme'] . '://' . $parts['host'] . (isset($parts['port']) ? ':' . $parts['port'] : '');
     }
 }
