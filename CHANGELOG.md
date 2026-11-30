@@ -1,5 +1,15 @@
 # Changelog
 
+## 9.13.0
+
+- Every request takes one flat type. The `Variant` request types for offer phases, unused plan credits and balance, and plan draft prices are replaced by one type each: `CreateOfferParamsPhasesItem`, `UpdateOfferParamsPhasesItem`, `CreatePlanParamsUnusedPlanCredits`, `CreatePlanParamsUnusedPlanBalance`, `UpdatePlanParamsUnusedPlanCredits`, `UpdatePlanParamsUnusedPlanBalance`, `UpdatePlanDraftParamsCountriesItemPricesItem`, `UpdatePlanDraftParamsCountriesItemAddonPricesItem` and `UpdatePlanDraftParamsCountriesItemCreditPackPricesItem`. Field descriptions say which fields are required together or cannot be combined, and the API rejects an invalid combination with a message that names the fields.
+- Wherever a plan or feature ID is accepted (`planId`, `planIds`, `featureId`), its code works too. `promoCodes->get` also accepts the code customers enter, in any letter case.
+- `subscriptions->changePlan` and `subscriptions->previewChange` accept `planCode` (a plan code, or `<plan code>:<experiment code>` for a running experiment's latest version) and `planVersionId`.
+- Offers accept and return `planIds` and `billingInterval` to limit the plans and billing interval they apply to.
+- `subscriptions->list` accepts `limit` and `cursor`.
+- The `subscription.plan_changed` and `subscription.plan_change_scheduled` webhook payloads carry `cancelReason`.
+- `subscriptions->purchaseCredits`, `subscriptions->topupBalance` and `subscriptions->activateAddon` also return `requires_checkout` when `successUrl` was sent and the saved payment method was declined.
+
 ## 9.12.0
 
 - `subscriptions->purchaseCredits`, `subscriptions->topupBalance` and `subscriptions->activateAddon` accept `successUrl`. When the subscription has no saved payment method, they return the status `requires_checkout` with a `checkoutUrl` where the customer pays and saves the method in one step.
