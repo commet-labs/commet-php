@@ -4,16 +4,18 @@ declare(strict_types=1);
 
 namespace Commet\Models;
 
-class UpdatePlanParamsUnusedPlanCreditsVariant1 extends UpdatePlanParamsUnusedPlanCredits implements \JsonSerializable
+class UpdateOfferParamsPhasesItemAmountsItem implements \JsonSerializable
 {
     public function __construct(
-        public readonly string $type,
+        public readonly string $currency,
+        public readonly int $amount,
     ) {}
 
     public function jsonSerialize(): object
     {
         $values = [];
-        $values["type"] = $this->type;
+        $values["currency"] = $this->currency;
+        $values["amount"] = $this->amount;
         return (object) $values;
     }
 
@@ -23,7 +25,8 @@ class UpdatePlanParamsUnusedPlanCreditsVariant1 extends UpdatePlanParamsUnusedPl
     public static function fromArray(array $data): self
     {
         return new self(
-            type: $data["type"],
+            currency: $data["currency"],
+            amount: $data["amount"],
         );
     }
 }

@@ -4,17 +4,31 @@ declare(strict_types=1);
 
 namespace Commet\Models;
 
-abstract class UpdatePlanParamsUnusedPlanCredits
+class UpdatePlanParamsUnusedPlanCredits implements \JsonSerializable
 {
+    public function __construct(
+        public readonly string $type,
+        public readonly ?int $maxPlanCredits = null,
+    ) {}
+
+    public function jsonSerialize(): object
+    {
+        $values = [];
+        $values["type"] = $this->type;
+        if ($this->maxPlanCredits !== null) {
+            $values["maxPlanCredits"] = $this->maxPlanCredits;
+        }
+        return (object) $values;
+    }
+
     /**
      * @param array<string, mixed> $data
      */
     public static function fromArray(array $data): self
     {
-        return match ($data["type"] ?? null) {
-            "expire" => UpdatePlanParamsUnusedPlanCreditsVariant1::fromArray($data),
-            "roll_over" => UpdatePlanParamsUnusedPlanCreditsVariant2::fromArray($data),
-            default => UpdatePlanParamsUnusedPlanCreditsVariant1::fromArray($data),
-        };
+        return new self(
+            type: $data["type"],
+            maxPlanCredits: $data["max_plan_credits"] ?? null,
+        );
     }
 }

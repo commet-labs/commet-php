@@ -39,6 +39,7 @@ class OffersResource
      * Replace reusable offer terms. Existing applications keep their immutable accepted terms.
      * @param UpdateOfferParamsPhasesItem[] $phases
      * @param array<string, mixed>|null $metadata
+     * @param string[]|null $planIds
      * @return Offer
      */
     public function update(
@@ -49,6 +50,8 @@ class OffersResource
         ?string $startsAt = null,
         ?string $endsAt = null,
         ?bool $active = null,
+        ?array $planIds = null,
+        ?string $billingInterval = null,
         ?string $idempotencyKey = null,
     ): Offer {
         $response = $this->http->patch(
@@ -60,6 +63,8 @@ class OffersResource
                 "starts_at" => $startsAt,
                 "ends_at" => $endsAt,
                 "active" => $active,
+                "plan_ids" => $planIds,
+                "billing_interval" => $billingInterval,
             ]),
             idempotencyKey: $idempotencyKey,
         );
@@ -115,9 +120,10 @@ class OffersResource
     }
 
     /**
-     * Create reusable offer terms without assigning a plan, price, eligibility rule, or distribution channel.
+     * Create reusable offer terms. An offer applies to any plan and billing interval unless `planIds` or `billingInterval` limit it.
      * @param CreateOfferParamsPhasesItem[] $phases
      * @param array<string, mixed>|null $metadata
+     * @param string[]|null $planIds
      * @return Offer
      */
     public function create(
@@ -127,6 +133,8 @@ class OffersResource
         ?string $startsAt = null,
         ?string $endsAt = null,
         ?bool $active = null,
+        ?array $planIds = null,
+        ?string $billingInterval = null,
         ?string $idempotencyKey = null,
     ): Offer {
         $response = $this->http->post(
@@ -138,6 +146,8 @@ class OffersResource
                 "starts_at" => $startsAt,
                 "ends_at" => $endsAt,
                 "active" => $active,
+                "plan_ids" => $planIds,
+                "billing_interval" => $billingInterval,
             ]),
             idempotencyKey: $idempotencyKey,
         );

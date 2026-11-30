@@ -14,6 +14,8 @@ class Offer implements \JsonSerializable
         /** @var array<string, mixed> */
         public readonly array $metadata,
         public readonly bool $active,
+        /** @var string[] */
+        public readonly array $planIds,
         public readonly ManagedBy $managedBy,
         public readonly string $createdAt,
         public readonly string $updatedAt,
@@ -21,6 +23,7 @@ class Offer implements \JsonSerializable
         public readonly bool $livemode,
         public readonly ?string $startsAt = null,
         public readonly ?string $endsAt = null,
+        public readonly ?string $billingInterval = null,
     ) {}
 
     public function jsonSerialize(): object
@@ -33,6 +36,8 @@ class Offer implements \JsonSerializable
         $values["startsAt"] = $this->startsAt;
         $values["endsAt"] = $this->endsAt;
         $values["active"] = $this->active;
+        $values["planIds"] = $this->planIds;
+        $values["billingInterval"] = $this->billingInterval;
         $values["managedBy"] = $this->managedBy;
         $values["createdAt"] = $this->createdAt;
         $values["updatedAt"] = $this->updatedAt;
@@ -52,6 +57,7 @@ class Offer implements \JsonSerializable
             phases: array_map(fn(array $item) => OfferPhasesItem::fromArray($item), $data["phases"]),
             metadata: $data["metadata"],
             active: $data["active"],
+            planIds: $data["plan_ids"],
             managedBy: ManagedBy::fromArray($data["managed_by"]),
             createdAt: $data["created_at"],
             updatedAt: $data["updated_at"],
@@ -59,6 +65,7 @@ class Offer implements \JsonSerializable
             livemode: $data["livemode"],
             startsAt: $data["starts_at"] ?? null,
             endsAt: $data["ends_at"] ?? null,
+            billingInterval: $data["billing_interval"] ?? null,
         );
     }
 }

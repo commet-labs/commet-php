@@ -125,8 +125,8 @@ class CustomersResource
     public function updatePlanGrant(
         string $id,
         string $grantId,
-        string $reason,
         string $duration,
+        string $reason,
         ?int $durationCycles = null,
         ?string $expiresAt = null,
         ?string $idempotencyKey = null,
@@ -134,8 +134,8 @@ class CustomersResource
         $response = $this->http->patch(
             "/customers/{$id}/plan-grants/{$grantId}",
             HttpClient::buildBody([
-                "reason" => $reason,
                 "duration" => $duration,
+                "reason" => $reason,
                 "duration_cycles" => $durationCycles,
                 "expires_at" => $expiresAt,
             ]),
@@ -173,10 +173,10 @@ class CustomersResource
      */
     public function createPlanGrant(
         string $id,
+        string $duration,
         string $subscriptionId,
         string $planId,
         string $reason,
-        string $duration,
         ?int $durationCycles = null,
         ?string $expiresAt = null,
         ?string $idempotencyKey = null,
@@ -184,10 +184,10 @@ class CustomersResource
         $response = $this->http->post(
             "/customers/{$id}/plan-grants",
             HttpClient::buildBody([
+                "duration" => $duration,
                 "subscription_id" => $subscriptionId,
                 "plan_id" => $planId,
                 "reason" => $reason,
-                "duration" => $duration,
                 "duration_cycles" => $durationCycles,
                 "expires_at" => $expiresAt,
             ]),

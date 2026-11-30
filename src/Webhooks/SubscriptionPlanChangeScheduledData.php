@@ -18,6 +18,7 @@ final class SubscriptionPlanChangeScheduledData
         public readonly ?string $billingInterval,
         public readonly ?string $scheduledBillingInterval,
         public readonly string $effectiveAt,
+        public readonly ?string $cancelReason,
     ) {}
 
     /**
@@ -34,6 +35,7 @@ final class SubscriptionPlanChangeScheduledData
             billingInterval: $data["billingInterval"] ?? null,
             scheduledBillingInterval: $data["scheduledBillingInterval"] ?? null,
             effectiveAt: $data["effectiveAt"],
+            cancelReason: $data["cancelReason"] ?? null,
         );
     }
 }
