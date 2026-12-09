@@ -6,6 +6,7 @@ namespace Commet\Resources;
 
 use Commet\HttpClient;
 use Commet\Models\FeatureAccess;
+use Commet\Models\FeatureAccessFallback;
 use Commet\Models\FeatureAccessListResult;
 
 class FeatureAccessResource
@@ -15,19 +16,31 @@ class FeatureAccessResource
     ) {}
 
     /**
-     * Get one feature's access and current usage for a customer. To evaluate a prospective consumption, use POST /usage/check.
+     * Get one feature's access and current usage for a customer. To evaluate a prospective consumption, use POST /usage/check. When Commet does not answer (a 5xx, a timeout or a network error after the retries), the SDK returns FeatureAccessFallback with allowed and fallback set to true instead of failing, so an outage never blocks access.
      * @return FeatureAccess
      */
     public function get(
         string $code,
         string $customerId,
     ): FeatureAccess {
-        $response = $this->http->get(
-            "/feature-access/{$code}",
-            HttpClient::buildBody([
-                "customer_id" => $customerId,
-            ]),
-        );
+        try {
+            $response = $this->http->get(
+                "/feature-access/{$code}",
+                HttpClient::buildBody([
+                    "customer_id" => $customerId,
+                ]),
+            );
+        } catch (\Throwable $error) {
+            if (!HttpClient::isCommetUnavailable($error)) {
+                throw $error;
+            }
+
+            return new FeatureAccessFallback(
+                allowed: true,
+                fallback: true,
+                code: $code,
+            );
+        }
 
         if (!is_array($response->data)) {
             throw new \UnexpectedValueException("Invalid FeatureAccess response payload");
