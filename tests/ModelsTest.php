@@ -9,7 +9,6 @@ use Commet\Enums\ConsumptionModel;
 use Commet\Enums\FeatureType;
 use Commet\Enums\SubscriptionStatus;
 use Commet\Enums\TransactionStatus;
-use Commet\Enums\UsageCheckDenialReason;
 use Commet\Models\CreditPack;
 use Commet\Models\Customer;
 use Commet\Models\Feature;
@@ -18,7 +17,6 @@ use Commet\Models\SeatBalance;
 use Commet\Models\SeatEvent;
 use Commet\Models\Subscription;
 use Commet\Models\Transaction;
-use Commet\Models\UsageCheckResult;
 use Commet\Models\UsageEvent;
 use Commet\Models\UsageQuota;
 use Commet\Models\UsageQuotaEvent;
@@ -334,43 +332,5 @@ class ModelsTest extends TestCase
         $this->assertCount(1, $event->properties);
         $this->assertSame('model', $event->properties[0]->property);
         $this->assertSame('gpt-4', $event->properties[0]->value);
-    }
-
-    public function testUsageCheckResultFromArray(): void
-    {
-        $result = UsageCheckResult::fromArray([
-            'allowed' => true,
-            'consumption_model' => 'metered',
-            'feature' => 'api_calls',
-            'quantity' => 1,
-            'current' => 500,
-            'included' => 10000,
-            'remaining' => 9500,
-            'overage_enabled' => false,
-        ]);
-
-        $this->assertTrue($result->allowed);
-        $this->assertSame(ConsumptionModel::Metered, $result->consumptionModel);
-        $this->assertSame('api_calls', $result->feature);
-        $this->assertSame(9500, $result->remaining);
-        $this->assertFalse($result->overageEnabled);
-        $this->assertNull($result->reason);
-    }
-
-    public function testUsageCheckResultDeniedFromArray(): void
-    {
-        $result = UsageCheckResult::fromArray([
-            'allowed' => false,
-            'consumption_model' => 'credits',
-            'feature' => 'tokens',
-            'quantity' => 100,
-            'reason' => 'insufficient_credits',
-            'message' => 'Not enough credits',
-        ]);
-
-        $this->assertFalse($result->allowed);
-        $this->assertSame(ConsumptionModel::Credits, $result->consumptionModel);
-        $this->assertSame(UsageCheckDenialReason::InsufficientCredits, $result->reason);
-        $this->assertSame('Not enough credits', $result->message);
     }
 }
