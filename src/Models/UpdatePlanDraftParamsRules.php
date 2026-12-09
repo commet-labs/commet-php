@@ -24,6 +24,10 @@ class UpdatePlanDraftParamsRules implements \JsonSerializable
         public readonly ?int $creditPurchaseUnitPrice = null,
         public readonly ?int $creditPurchaseMinimum = null,
         public readonly ?int $topUpMinimum = null,
+        /** @var UpdatePlanDraftParamsRulesCreditPurchaseTiersItem[]|null */
+        public readonly ?array $creditPurchaseTiers = null,
+        /** @var UpdatePlanDraftParamsRulesTopUpTiersItem[]|null */
+        public readonly ?array $topUpTiers = null,
     ) {}
 
     public function jsonSerialize(): object
@@ -80,6 +84,12 @@ class UpdatePlanDraftParamsRules implements \JsonSerializable
         if ($this->topUpMinimum !== null) {
             $values["topUpMinimum"] = $this->topUpMinimum;
         }
+        if ($this->creditPurchaseTiers !== null) {
+            $values["creditPurchaseTiers"] = $this->creditPurchaseTiers;
+        }
+        if ($this->topUpTiers !== null) {
+            $values["topUpTiers"] = $this->topUpTiers;
+        }
         return (object) $values;
     }
 
@@ -106,6 +116,8 @@ class UpdatePlanDraftParamsRules implements \JsonSerializable
             creditPurchaseUnitPrice: $data["credit_purchase_unit_price"] ?? null,
             creditPurchaseMinimum: $data["credit_purchase_minimum"] ?? null,
             topUpMinimum: $data["top_up_minimum"] ?? null,
+            creditPurchaseTiers: isset($data["credit_purchase_tiers"]) ? array_map(fn(array $item) => UpdatePlanDraftParamsRulesCreditPurchaseTiersItem::fromArray($item), $data["credit_purchase_tiers"]) : null,
+            topUpTiers: isset($data["top_up_tiers"]) ? array_map(fn(array $item) => UpdatePlanDraftParamsRulesTopUpTiersItem::fromArray($item), $data["top_up_tiers"]) : null,
         );
     }
 }

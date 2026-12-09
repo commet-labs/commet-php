@@ -8,6 +8,7 @@ use Commet\HttpClient;
 use Commet\Models\TrackUsageParamsPropertiesItem;
 use Commet\Models\UsageAdjustment;
 use Commet\Models\UsageCheck;
+use Commet\Models\UsageCheckFallback;
 use Commet\Models\UsageEvent;
 
 class UsageResource
@@ -17,7 +18,7 @@ class UsageResource
     ) {}
 
     /**
-     * Check if a customer can consume a feature before actual consumption. Returns availability and cost estimates based on the plan's consumption model.
+     * Check if a customer can consume a feature before actual consumption. Returns availability and cost estimates based on the plan's consumption model. When Commet does not answer (a 5xx, a timeout or a network error after the retries), the SDK returns UsageCheckFallback with allowed and fallback set to true instead of failing, so an outage never blocks access.
      * @return UsageCheck
      */
     public function check(
@@ -26,15 +27,28 @@ class UsageResource
         ?int $quantity = null,
         ?string $idempotencyKey = null,
     ): UsageCheck {
-        $response = $this->http->post(
-            "/usage/check",
-            HttpClient::buildBody([
-                "customer_id" => $customerId,
-                "feature_code" => $featureCode,
-                "quantity" => $quantity,
-            ]),
-            idempotencyKey: $idempotencyKey,
-        );
+        try {
+            $response = $this->http->post(
+                "/usage/check",
+                HttpClient::buildBody([
+                    "customer_id" => $customerId,
+                    "feature_code" => $featureCode,
+                    "quantity" => $quantity,
+                ]),
+                idempotencyKey: $idempotencyKey,
+            );
+        } catch (\Throwable $error) {
+            if (!HttpClient::isCommetUnavailable($error)) {
+                throw $error;
+            }
+
+            return new UsageCheckFallback(
+                allowed: true,
+                fallback: true,
+                featureCode: $featureCode,
+                quantity: $quantity ?? 1,
+            );
+        }
 
         if (!is_array($response->data)) {
             throw new \UnexpectedValueException("Invalid UsageCheck response payload");

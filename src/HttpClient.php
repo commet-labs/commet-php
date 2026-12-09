@@ -445,6 +445,19 @@ class HttpClient
         );
     }
 
+    // A 4xx is Commet's answer. Only a 5xx (with or without a JSON body), a
+    // timeout or a transport failure that survived the retries means Commet did
+    // not answer.
+    public static function isCommetUnavailable(\Throwable $error): bool
+    {
+        if ($error instanceof ApiException) {
+            return $error->statusCode !== null && $error->statusCode >= 500;
+        }
+
+        return $error instanceof ConnectException
+            || ($error instanceof RequestException && !$error->hasResponse());
+    }
+
     private function retryDelay(int $attempt): int
     {
         return (int) min(1000 * (2 ** ($attempt - 1)), 8000);
