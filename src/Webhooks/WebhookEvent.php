@@ -10,6 +10,7 @@ final class WebhookEvent
      * @param array<string, mixed> $data
      */
     public function __construct(
+        public readonly string $id,
         public readonly string $event,
         public readonly string $timestamp,
         public readonly string $organizationId,
@@ -24,6 +25,7 @@ final class WebhookEvent
     public static function fromArray(array $payload): self
     {
         return new self(
+            id: $payload["id"],
             event: $payload["event"],
             timestamp: $payload["timestamp"],
             organizationId: $payload["organizationId"],

@@ -93,6 +93,7 @@ class WebhooksTest extends TestCase
     public function testPaymentReceivedKeepsPaymentMethodAddedAfterThisSdkVersion(): void
     {
         $event = WebhookEvent::fromArray([
+            'id' => 'whev_123',
             'event' => 'payment.received',
             'timestamp' => '2026-01-01T00:00:00Z',
             'organizationId' => 'org_123',
@@ -111,6 +112,7 @@ class WebhooksTest extends TestCase
 
         $payment = $event->asPaymentReceived();
 
+        $this->assertSame('whev_123', $event->id);
         $this->assertSame('bank_transfer', $payment->paymentMethod);
     }
 

@@ -22,7 +22,7 @@ class HttpClient
 
     public const API_VERSION = '2026-08-27';
 
-    private const VERSION = '9.14.0';
+    private const VERSION = '9.15.0';
 
     private const BODY_METHODS = ['POST', 'PUT', 'PATCH'];
 
@@ -443,6 +443,19 @@ class HttpClient
             docUrl: $docUrl,
             requestId: $requestId,
         );
+    }
+
+    // A 4xx is Commet's answer. Only a 5xx (with or without a JSON body), a
+    // timeout or a transport failure that survived the retries means Commet did
+    // not answer.
+    public static function isCommetUnavailable(\Throwable $error): bool
+    {
+        if ($error instanceof ApiException) {
+            return $error->statusCode !== null && $error->statusCode >= 500;
+        }
+
+        return $error instanceof ConnectException
+            || ($error instanceof RequestException && !$error->hasResponse());
     }
 
     private function retryDelay(int $attempt): int

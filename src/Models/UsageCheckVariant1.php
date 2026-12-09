@@ -13,7 +13,6 @@ class UsageCheckVariant1 extends UsageCheck implements \JsonSerializable
         public readonly int $quantity,
         public readonly string $consumptionModel,
         public readonly float $current,
-        public readonly float $remaining,
         public readonly bool $unlimited,
         public readonly float $included,
         public readonly bool $overageEnabled,
@@ -21,6 +20,7 @@ class UsageCheckVariant1 extends UsageCheck implements \JsonSerializable
         public readonly bool $livemode,
         public readonly ?string $reason = null,
         public readonly ?string $message = null,
+        public readonly ?float $remaining = null,
         public readonly ?float $overageUnitPrice = null,
     ) {}
 
@@ -61,7 +61,6 @@ class UsageCheckVariant1 extends UsageCheck implements \JsonSerializable
             quantity: $data["quantity"],
             consumptionModel: $data["consumption_model"],
             current: $data["current"],
-            remaining: $data["remaining"],
             unlimited: $data["unlimited"],
             included: $data["included"],
             overageEnabled: $data["overage_enabled"],
@@ -69,6 +68,7 @@ class UsageCheckVariant1 extends UsageCheck implements \JsonSerializable
             livemode: $data["livemode"],
             reason: $data["reason"] ?? null,
             message: $data["message"] ?? null,
+            remaining: $data["remaining"] ?? null,
             overageUnitPrice: $data["overage_unit_price"] ?? null,
         );
     }

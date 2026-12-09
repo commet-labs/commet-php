@@ -1,5 +1,16 @@
 # Changelog
 
+## 9.15.0
+
+- `usage->check` and `featureAccess->get` answer for Commet when it does not answer: after the client's retries, a 5xx, a timeout or a network error returns `UsageCheckFallback` or `FeatureAccessFallback` (they extend `UsageCheck` and `FeatureAccess`), with `allowed` and `fallback` set to true plus the feature code (and the quantity) you sent, instead of throwing. A 4xx still throws.
+- `plans->updateDraft` accepts volume prices: `creditPurchaseTiers` for credit purchases and `topUpTiers` for balance top-ups.
+- Payment methods include `PaymentMethod::Nequi`, accepted in `paymentMethodTypes` when creating a subscription.
+- A usage check on an unlimited metered feature returns a null `remaining`.
+- New error `service_unavailable` (503 with `Retry-After`) while Commet cannot reach its database; the client retries it like other 503s.
+- `WebhookEvent` carries `id`, the stable event id (`whev_…`) that stays the same on every delivery of an event, so deduplicate on it. It is also sent as the `X-Commet-Event-Id` header. The constructor takes `$id` first; `WebhookEvent::fromArray` reads it from the payload.
+- Removed classes that no method returned or accepted, left over from earlier API versions: `Enums\DiscountType`, `Enums\UsageCheckDenialReason`, `Models\FeatureLookup`, `Models\UsageCheckResult`, `Models\UsageEventProperty` and `Models\WebhookEndpoint`.
+- The bundled docs match the current documentation.
+
 ## 9.14.0
 
 - Point the client at another Commet host with the `baseUrl` option or the `COMMET_BASE_URL` environment variable (the option wins; production is the default).

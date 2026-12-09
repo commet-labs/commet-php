@@ -13,4 +13,5 @@ enum PaymentMethod: string
     case Smartpix = "smartpix";
     case ApplePay = "apple_pay";
     case Link = "link";
+    case Nequi = "nequi";
 }
