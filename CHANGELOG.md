@@ -7,6 +7,7 @@
 - Payment methods include `PaymentMethod::Nequi`, accepted in `paymentMethodTypes` when creating a subscription.
 - A usage check on an unlimited metered feature returns a null `remaining`.
 - New error `service_unavailable` (503 with `Retry-After`) while Commet cannot reach its database; the client retries it like other 503s.
+- `WebhookEvent` carries `id`, the stable event id (`whev_…`) that stays the same on every delivery of an event, so deduplicate on it. It is also sent as the `X-Commet-Event-Id` header. The constructor takes `$id` first; `WebhookEvent::fromArray` reads it from the payload.
 - The bundled docs match the current documentation.
 
 ## 9.14.0
