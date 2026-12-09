@@ -43,7 +43,7 @@ $commet->usage->track(
 SDK v9 exposes independent Offers, top-level Markets, and selectable `priceId` variants:
 
 ```php
-use Commet\Models\CreateOfferParamsPhasesItemVariant1;
+use Commet\Models\CreateOfferParamsPhasesItem;
 
 $market = $commet->markets->create(
     name: 'Argentina',
@@ -53,10 +53,10 @@ $market = $commet->markets->create(
 $offer = $commet->offers->create(
     name: 'First three months at 25% off',
     phases: [
-        new CreateOfferParamsPhasesItemVariant1(
+        new CreateOfferParamsPhasesItem(
             type: 'percentage',
             durationCycles: 3,
-            percentage: 2500,
+            percentage: 2500, // basis points: 2500 = 25%
         ),
     ],
 );
