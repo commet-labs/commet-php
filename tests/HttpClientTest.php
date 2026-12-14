@@ -45,8 +45,8 @@ class HttpClientTest extends TestCase
         $encoded = json_encode(HttpClient::convertKeys($body, [HttpClient::class, 'toCamelCase']), JSON_THROW_ON_ERROR);
         $actual = json_decode($encoded, true, 512, JSON_THROW_ON_ERROR);
         $this->assertSame([
-            'plan_group' => ['read'], 'credit_pack' => ['write'], 'promo_code' => ['read', 'write'],
-            'market_group' => ['read'], 'test_clock' => ['write'], 'api_key' => ['read'],
+            'plan_group' => ['read'], 'promo_code' => ['read', 'write'],
+            'market_group' => ['read'], 'test_clock' => ['write'], 'api_key' => ['read'], 'credit_pack' => ['write'],
         ], $actual['permissions']);
         $this->assertSame(30, $actual['expiresInDays']);
         $this->assertArrayHasKey('durationDays', $actual);

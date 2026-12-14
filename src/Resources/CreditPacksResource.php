@@ -5,9 +5,7 @@ declare(strict_types=1);
 namespace Commet\Resources;
 
 use Commet\HttpClient;
-use Commet\Models\CreditPack;
 use Commet\Models\CreditPacksListResult;
-use Commet\Models\DeletedObject;
 
 class CreditPacksResource
 {
@@ -16,61 +14,37 @@ class CreditPacksResource
     ) {}
 
     /**
-     * Update a credit pack's name, description, credits, price, active status, or the plans that sell it.
-     * @param string[]|null $planIds
-     * @return CreditPack
+     * Deprecated. Credit packs no longer exist and nothing changes. Customers buy credits by quantity at the plan's price per credit.
+     * @return null
+     * @deprecated
      */
     public function update(
         string $id,
-        ?string $name = null,
-        ?string $description = null,
-        ?int $credits = null,
-        ?int $price = null,
-        ?bool $isActive = null,
-        ?array $planIds = null,
         ?string $idempotencyKey = null,
-    ): CreditPack {
-        $response = $this->http->patch(
+    ): mixed {
+        return $this->http->patch(
             "/credit-packs/{$id}",
-            HttpClient::buildBody([
-                "name" => $name,
-                "description" => $description,
-                "credits" => $credits,
-                "price" => $price,
-                "is_active" => $isActive,
-                "plan_ids" => $planIds,
-            ]),
             idempotencyKey: $idempotencyKey,
-        );
-
-        if (!is_array($response->data)) {
-            throw new \UnexpectedValueException("Invalid CreditPack response payload");
-        }
-
-        return CreditPack::fromArray($response->data);
+        )->data;
     }
 
     /**
-     * Soft-delete a credit pack.
-     * @return DeletedObject
+     * Deprecated. Credit packs no longer exist and nothing changes. Customers buy credits by quantity at the plan's price per credit.
+     * @return null
+     * @deprecated
      */
     public function delete(
         string $id,
-    ): DeletedObject {
-        $response = $this->http->delete(
+    ): mixed {
+        return $this->http->delete(
             "/credit-packs/{$id}",
-        );
-
-        if (!is_array($response->data)) {
-            throw new \UnexpectedValueException("Invalid DeletedObject response payload");
-        }
-
-        return DeletedObject::fromArray($response->data);
+        )->data;
     }
 
     /**
-     * List all active credit packs.
+     * Deprecated. Always an empty list: customers buy credits by quantity at the plan's price per credit.
      * @return CreditPacksListResult
+     * @deprecated
      */
     public function list(
 
@@ -87,36 +61,16 @@ class CreditPacksResource
     }
 
     /**
-     * Create a new credit pack.
-     * @param string[]|null $planIds
-     * @return CreditPack
+     * Deprecated. Credit packs no longer exist and nothing changes. Customers buy credits by quantity at the plan's price per credit.
+     * @return null
+     * @deprecated
      */
     public function create(
-        string $name,
-        int $credits,
-        int $price,
-        ?string $description = null,
-        ?bool $isActive = null,
-        ?array $planIds = null,
         ?string $idempotencyKey = null,
-    ): CreditPack {
-        $response = $this->http->post(
+    ): mixed {
+        return $this->http->post(
             "/credit-packs",
-            HttpClient::buildBody([
-                "name" => $name,
-                "description" => $description,
-                "credits" => $credits,
-                "price" => $price,
-                "is_active" => $isActive,
-                "plan_ids" => $planIds,
-            ]),
             idempotencyKey: $idempotencyKey,
-        );
-
-        if (!is_array($response->data)) {
-            throw new \UnexpectedValueException("Invalid CreditPack response payload");
-        }
-
-        return CreditPack::fromArray($response->data);
+        )->data;
     }
 }

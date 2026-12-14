@@ -4,9 +4,8 @@ declare(strict_types=1);
 
 namespace Commet\Tests;
 
+use Commet\Exceptions\ApiException;
 use Commet\HttpClient;
-use Commet\Models\CreditPack;
-use Commet\Models\CreditPackListItem;
 use Commet\Resources\CreditPacksResource;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
@@ -31,93 +30,40 @@ class CreditPacksTest extends TestCase
         return new CreditPacksResource($http);
     }
 
-    /** @return array<string, mixed> */
-    private function sentBody(int $index = 0): array
+    private function response(mixed $data, int $status = 200): Response
     {
-        return json_decode((string) $this->history[$index]['request']->getBody(), true);
+        return new Response($status, ['Content-Type' => 'application/json'], json_encode($data, JSON_THROW_ON_ERROR));
     }
 
-    private function response(mixed $data): Response
-    {
-        return new Response(200, ['Content-Type' => 'application/json'], json_encode($data, JSON_THROW_ON_ERROR));
-    }
-
-    public function testCreateSendsIsActiveAsCamelCaseAndHydratesPack(): void
+    public function testCreateSendsNoFieldsAndThrowsEndpointDeprecated(): void
     {
         $creditPacks = $this->creditPacksWithResponses([
-            $this->response([
-                'id' => 'cp_1',
-                'name' => '100 Credits',
-                'credits' => 100,
-                'plan_ids' => [],
-                'price' => 999,
-                'object' => 'credit_pack',
-                'livemode' => false,
-                'currency' => 'USD',
-                'is_active' => true,
-                'created_at' => '2026-06-08T00:00:00Z',
-                'updated_at' => '2026-06-08T00:00:00Z',
-            ]),
+            $this->response(['error' => [
+                'type' => 'not_found_error',
+                'code' => 'endpoint_deprecated',
+                'message' => 'This endpoint is no longer available.',
+            ]], 410),
         ]);
 
-        $result = $creditPacks->create(
-            name: '100 Credits',
-            credits: 100,
-            price: 999,
-            isActive: true,
-        );
+        try {
+            $creditPacks->create();
+            self::fail('Expected an API exception');
+        } catch (ApiException $exception) {
+            $this->assertSame(410, $exception->statusCode);
+            $this->assertSame('endpoint_deprecated', $exception->errorCode);
+        }
 
-        $body = $this->sentBody();
-        $this->assertSame(100, $body['credits']);
-        $this->assertSame(999, $body['price']);
-        $this->assertTrue($body['isActive']);
-        $this->assertArrayNotHasKey('is_active', $body);
-        // description was null -> omitted.
-        $this->assertArrayNotHasKey('description', $body);
-
-        $this->assertInstanceOf(CreditPack::class, $result);
-        $this->assertSame('cp_1', $result->id);
-        $this->assertTrue($result->isActive);
-        $this->assertSame('2026-06-08T00:00:00Z', $result->createdAt);
-        $this->assertNull($result->description);
+        $this->assertSame('', (string) $this->history[0]['request']->getBody());
     }
 
-    public function testListHydratesPackCollection(): void
+    public function testListReturnsTheAlwaysEmptyList(): void
     {
         $creditPacks = $this->creditPacksWithResponses([
-            $this->response([
-                'object' => 'list',
-                'data' => [[
-                    'id' => 'cp_1',
-                    'name' => 'Small',
-                    'credits' => 100,
-                    'plan_ids' => [],
-                    'price' => 999,
-                    'object' => 'credit_pack',
-                    'livemode' => false,
-                    'currency' => 'USD',
-                ], [
-                    'id' => 'cp_2',
-                    'name' => 'Large',
-                    'credits' => 1000,
-                    'plan_ids' => [],
-                    'price' => 8999,
-                    'object' => 'credit_pack',
-                    'livemode' => false,
-                    'currency' => 'USD',
-                    'description' => 'Bulk pack',
-                ]],
-                'has_more' => false,
-            ]),
+            $this->response(['object' => 'list', 'data' => [], 'has_more' => false]),
         ]);
 
         $result = $creditPacks->list();
 
-        $this->assertIsArray($result->data);
-        $this->assertCount(2, $result->data);
-        $this->assertInstanceOf(CreditPackListItem::class, $result->data[0]);
-        $this->assertSame(100, $result->data[0]->credits);
-        $this->assertNull($result->data[0]->description);
-        $this->assertSame('Bulk pack', $result->data[1]->description);
+        $this->assertSame([], $result->data);
     }
 }

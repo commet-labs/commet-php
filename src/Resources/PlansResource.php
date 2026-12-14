@@ -895,7 +895,7 @@ class PlansResource
     }
 
     /**
-     * List what changes from one version of a plan to another: prices, trials, features, rules, add-ons, credit packs and countries.
+     * List what changes from one version of a plan to another: prices, trials, features, rules, add-ons and countries.
      * @return PlanVersionComparison
      */
     public function compareVersions(

@@ -26,8 +26,6 @@ class CreateApiKeyParamsPermissions implements \JsonSerializable
         /** @var string[]|null */
         public readonly ?array $addon = null,
         /** @var string[]|null */
-        public readonly ?array $creditPack = null,
-        /** @var string[]|null */
         public readonly ?array $offer = null,
         /** @var string[]|null */
         public readonly ?array $promoCode = null,
@@ -45,6 +43,8 @@ class CreateApiKeyParamsPermissions implements \JsonSerializable
         public readonly ?array $organization = null,
         /** @var string[]|null */
         public readonly ?array $apiKey = null,
+        /** @var string[]|null */
+        public readonly ?array $creditPack = null,
     ) {}
 
     public function jsonSerialize(): object
@@ -77,9 +77,6 @@ class CreateApiKeyParamsPermissions implements \JsonSerializable
         if ($this->addon !== null) {
             $values["addon"] = $this->addon;
         }
-        if ($this->creditPack !== null) {
-            $values["credit_pack"] = $this->creditPack;
-        }
         if ($this->offer !== null) {
             $values["offer"] = $this->offer;
         }
@@ -107,6 +104,9 @@ class CreateApiKeyParamsPermissions implements \JsonSerializable
         if ($this->apiKey !== null) {
             $values["api_key"] = $this->apiKey;
         }
+        if ($this->creditPack !== null) {
+            $values["credit_pack"] = $this->creditPack;
+        }
         return (object) $values;
     }
 
@@ -125,7 +125,6 @@ class CreateApiKeyParamsPermissions implements \JsonSerializable
             planGroup: $data["plan_group"] ?? null,
             feature: $data["feature"] ?? null,
             addon: $data["addon"] ?? null,
-            creditPack: $data["credit_pack"] ?? null,
             offer: $data["offer"] ?? null,
             promoCode: $data["promo_code"] ?? null,
             marketGroup: $data["market_group"] ?? null,
@@ -135,6 +134,7 @@ class CreateApiKeyParamsPermissions implements \JsonSerializable
             testClock: $data["test_clock"] ?? null,
             organization: $data["organization"] ?? null,
             apiKey: $data["api_key"] ?? null,
+            creditPack: $data["credit_pack"] ?? null,
         );
     }
 }

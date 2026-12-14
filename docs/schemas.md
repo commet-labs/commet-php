@@ -261,7 +261,6 @@ Generated from Commet API version `2026-08-27`.
 - `plan_group` (`array`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 - `feature` (`array`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 - `addon` (`array`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
-- `credit_pack` (`array`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 - `offer` (`array`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 - `promo_code` (`array`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 - `market_group` (`array`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
@@ -271,6 +270,7 @@ Generated from Commet API version `2026-08-27`.
 - `test_clock` (`array`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 - `organization` (`array`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 - `api_key` (`array`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
+- `credit_pack` (`array`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 
 ### CreateCustomerParamsAddress
 
@@ -504,20 +504,6 @@ Discriminator: `status`
 - `credits` (`int`, required)
 - `status` (`string`, required) — `succeeded` when the payment was confirmed and the credits were added. `processing` when the payment method confirms later: the credits are added once the payment is confirmed, and nothing is added if it is declined. `requires_checkout` when `successUrl` was sent and the subscription has no saved payment method or the saved one was declined: the credits are added once the customer pays at `checkoutUrl`.
 - `checkoutUrl` (`string`, optional) — Hosted checkout where the customer pays the purchase and saves the payment method. Present only when `status` is `requires_checkout`.
-- `object` (`string`, required)
-- `livemode` (`bool`, required)
-
-### CreditPack
-
-- `id` (`string`, required)
-- `name` (`string`, required)
-- `description` (`string | null`, required)
-- `credits` (`int`, required)
-- `price` (`int`, required)
-- `planIds` (`array`, required) — Plans that sell the credit pack.
-- `isActive` (`bool`, required)
-- `createdAt` (`string`, required)
-- `updatedAt` (`string`, required)
 - `object` (`string`, required)
 - `livemode` (`bool`, required)
 
@@ -1508,7 +1494,7 @@ Discriminator: `type`
 - `currency` (`string`, required) — The currency buyers from the country pay, USD included.
 - `prices` (`array`, required)
 - `addons` (`array`, required) — Every add-on the version sells, priced for the country.
-- `creditPacks` (`array`, required) — Every credit pack the version sells, priced for the country.
+- `creditPacks` (`array`, required) — Deprecated: always empty. Credit packs no longer exist; customers buy credits by quantity at the plan's price per credit.
 
 ### PlanCountriesItemAddonsItem
 
@@ -1519,8 +1505,8 @@ Discriminator: `type`
 ### PlanCountriesItemCreditPacksItem
 
 - `creditPackId` (`string`, required)
-- `price` (`int`, required) — What buyers from the country pay for the pack, in the currency's minor unit.
-- `manual` (`bool`, required) — True when set by hand; false when it follows the pack's USD price at the exchange rate.
+- `price` (`int`, required)
+- `manual` (`bool`, required)
 
 ### PlanCountriesItemPricesItem
 
@@ -3052,7 +3038,7 @@ Discriminator: `type`
 - `maxPlanBalance` (`int | null`, optional) — Most unused plan balance that rolls over in this country. Null follows the USD cap at the exchange rate; left out keeps it.
 - `planBalanceLimit` (`int | null`, optional) — Most plan balance spent per limit interval in this country. Null follows the USD limit at the exchange rate; left out keeps it.
 - `addonPrices` (`array`, optional) — What the country pays for each add-on the draft sells. Left out keeps the country's add-on prices; sent, it replaces them, and add-ons not listed follow the USD price.
-- `creditPackPrices` (`array`, optional) — What the country pays for each credit pack the draft sells. Left out keeps the country's pack prices; sent, it replaces them, and packs not listed follow the USD price.
+- `creditPackPrices` (`array`, optional) — Deprecated: credit packs no longer exist. Only an empty list is accepted; a pack price is rejected as an unknown credit pack.
 
 ### UpdatePlanDraftParamsCountriesItemAddonPricesItem
 
@@ -3063,8 +3049,8 @@ Discriminator: `type`
 ### UpdatePlanDraftParamsCountriesItemCreditPackPricesItem
 
 - `creditPackId` (`string`, required)
-- `price` (`int`, optional) — The pack's price set by hand, in the currency's minor unit. Required unless `followBase` is sent. Ignored when `followBase` is true and `price` is invalid.
-- `followBase` (`mixed`, optional) — Follow the pack's USD price at the exchange rate. Required unless `price` is sent. Ignored when `price` is sent, unless it is true and `price` is invalid.
+- `price` (`int`, optional) — Required unless `followBase` is sent. Ignored when `followBase` is true and `price` is invalid.
+- `followBase` (`mixed`, optional) — Required unless `price` is sent. Ignored when `price` is sent, unless it is true and `price` is invalid.
 
 ### UpdatePlanDraftParamsCountriesItemPricesItem
 
