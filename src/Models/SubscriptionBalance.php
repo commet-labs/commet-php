@@ -13,6 +13,7 @@ class SubscriptionBalance implements \JsonSerializable
         public readonly float $purchased,
         public readonly ?float $remaining = null,
         public readonly ?float $plan = null,
+        public readonly ?SubscriptionBalanceNextExpiration $nextExpiration = null,
         public readonly ?float $total = null,
     ) {}
 
@@ -29,6 +30,7 @@ class SubscriptionBalance implements \JsonSerializable
             $values["plan"] = $this->plan;
         }
         $values["purchased"] = $this->purchased;
+        $values["nextExpiration"] = $this->nextExpiration;
         if ($this->total !== null) {
             $values["total"] = $this->total;
         }
@@ -47,6 +49,7 @@ class SubscriptionBalance implements \JsonSerializable
             purchased: $data["purchased"],
             remaining: $data["remaining"] ?? null,
             plan: $data["plan"] ?? null,
+            nextExpiration: isset($data["next_expiration"]) ? SubscriptionBalanceNextExpiration::fromArray($data["next_expiration"]) : null,
             total: $data["total"] ?? null,
         );
     }

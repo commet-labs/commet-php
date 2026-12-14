@@ -15,6 +15,7 @@ use Commet\Models\CreatePlanExperimentVersionParamsPricesItem;
 use Commet\Models\CreatePlanMoveParamsChangesItem;
 use Commet\Models\CreatePlanParamsPlanBalanceLimit;
 use Commet\Models\CreatePlanParamsPlanCreditLimit;
+use Commet\Models\CreatePlanParamsPurchaseExpiry;
 use Commet\Models\CreatePlanParamsUnusedPlanBalance;
 use Commet\Models\CreatePlanParamsUnusedPlanCredits;
 use Commet\Models\CreatePlanVersionParamsCurrenciesItem;
@@ -50,6 +51,7 @@ use Commet\Models\UpdatePlanDraftParamsRules;
 use Commet\Models\UpdatePlanFeatureParamsOverage;
 use Commet\Models\UpdatePlanParamsPlanBalanceLimit;
 use Commet\Models\UpdatePlanParamsPlanCreditLimit;
+use Commet\Models\UpdatePlanParamsPurchaseExpiry;
 use Commet\Models\UpdatePlanParamsUnusedPlanBalance;
 use Commet\Models\UpdatePlanParamsUnusedPlanCredits;
 use Commet\Models\UpdatePlanPriceParamsMarketPricesItem;
@@ -846,6 +848,7 @@ class PlansResource
         ?UpdatePlanParamsUnusedPlanBalance $unusedPlanBalance = null,
         ?bool $unlimitedPlanBalance = null,
         ?UpdatePlanParamsPlanBalanceLimit $planBalanceLimit = null,
+        ?UpdatePlanParamsPurchaseExpiry $purchaseExpiry = null,
         ?bool $blockOnExhaustion = null,
         ?bool $isDefault = null,
         ?string $idempotencyKey = null,
@@ -863,6 +866,7 @@ class PlansResource
                 "unused_plan_balance" => $unusedPlanBalance,
                 "unlimited_plan_balance" => $unlimitedPlanBalance,
                 "plan_balance_limit" => $planBalanceLimit,
+                "purchase_expiry" => $purchaseExpiry,
                 "block_on_exhaustion" => $blockOnExhaustion,
                 "is_default" => $isDefault,
             ]),
@@ -1056,6 +1060,7 @@ class PlansResource
         ?CreatePlanParamsUnusedPlanBalance $unusedPlanBalance = null,
         ?bool $unlimitedPlanBalance = null,
         ?CreatePlanParamsPlanBalanceLimit $planBalanceLimit = null,
+        ?CreatePlanParamsPurchaseExpiry $purchaseExpiry = null,
         ?string $planGroupId = null,
         ?bool $isDefault = null,
         ?array $metadata = null,
@@ -1077,6 +1082,7 @@ class PlansResource
                 "unused_plan_balance" => $unusedPlanBalance,
                 "unlimited_plan_balance" => $unlimitedPlanBalance,
                 "plan_balance_limit" => $planBalanceLimit,
+                "purchase_expiry" => $purchaseExpiry,
                 "plan_group_id" => $planGroupId,
                 "is_default" => $isDefault,
                 "metadata" => $metadata,

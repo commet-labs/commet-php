@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Commet\Webhooks;
 
-/** Fired when a balance top-up succeeds: through the API, an automatic top-up or the customer portal. The amount goes to the purchased balance, which is spent after the plan balance and kept until the subscription ends. */
+/** Fired when a balance top-up succeeds: through the API, an automatic top-up or the customer portal. The amount goes to the purchased balance, which is spent after the plan balance and kept until the subscription ends, or until its expiry date when the plan sets a purchaseExpiry. */
 final class BalanceToppedUpData
 {
     public function __construct(
@@ -14,6 +14,7 @@ final class BalanceToppedUpData
         public readonly string $invoiceNumber,
         public readonly float $amount,
         public readonly string $currency,
+        public readonly ?string $expiresAt,
     ) {}
 
     /**
@@ -28,6 +29,7 @@ final class BalanceToppedUpData
             invoiceNumber: $data["invoiceNumber"],
             amount: $data["amount"],
             currency: $data["currency"],
+            expiresAt: $data["expiresAt"] ?? null,
         );
     }
 }

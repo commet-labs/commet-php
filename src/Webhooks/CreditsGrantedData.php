@@ -12,6 +12,7 @@ final class CreditsGrantedData
         public readonly string $customerId,
         public readonly float $credits,
         public readonly string $reason,
+        public readonly ?string $expiresAt,
     ) {}
 
     /**
@@ -24,6 +25,7 @@ final class CreditsGrantedData
             customerId: $data["customerId"],
             credits: $data["credits"],
             reason: $data["reason"],
+            expiresAt: $data["expiresAt"] ?? null,
         );
     }
 }

@@ -13,6 +13,7 @@ final class BalanceGrantedData
         public readonly float $amount,
         public readonly string $currency,
         public readonly string $reason,
+        public readonly ?string $expiresAt,
     ) {}
 
     /**
@@ -26,6 +27,7 @@ final class BalanceGrantedData
             amount: $data["amount"],
             currency: $data["currency"],
             reason: $data["reason"],
+            expiresAt: $data["expiresAt"] ?? null,
         );
     }
 }

@@ -37,6 +37,7 @@ class Plan implements \JsonSerializable
         public readonly ?PlanUnusedPlanBalance $unusedPlanBalance = null,
         public readonly ?bool $unlimitedPlanBalance = null,
         public readonly ?PlanPlanBalanceLimit $planBalanceLimit = null,
+        public readonly ?PlanPurchaseExpiry $purchaseExpiry = null,
         public readonly ?string $planGroupId = null,
         /** @var array<string, mixed>|null */
         public readonly ?array $metadata = null,
@@ -60,6 +61,7 @@ class Plan implements \JsonSerializable
         $values["unusedPlanBalance"] = $this->unusedPlanBalance;
         $values["unlimitedPlanBalance"] = $this->unlimitedPlanBalance;
         $values["planBalanceLimit"] = $this->planBalanceLimit;
+        $values["purchaseExpiry"] = $this->purchaseExpiry;
         $values["sortOrder"] = $this->sortOrder;
         $values["planGroupId"] = $this->planGroupId;
         $values["metadata"] = $this->metadata;
@@ -104,6 +106,7 @@ class Plan implements \JsonSerializable
             unusedPlanBalance: isset($data["unused_plan_balance"]) ? PlanUnusedPlanBalance::fromArray($data["unused_plan_balance"]) : null,
             unlimitedPlanBalance: $data["unlimited_plan_balance"] ?? null,
             planBalanceLimit: isset($data["plan_balance_limit"]) ? PlanPlanBalanceLimit::fromArray($data["plan_balance_limit"]) : null,
+            purchaseExpiry: isset($data["purchase_expiry"]) ? PlanPurchaseExpiry::fromArray($data["purchase_expiry"]) : null,
             planGroupId: $data["plan_group_id"] ?? null,
             metadata: $data["metadata"] ?? null,
         );

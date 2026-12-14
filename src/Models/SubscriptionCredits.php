@@ -11,6 +11,7 @@ class SubscriptionCredits implements \JsonSerializable
         public readonly float $included,
         public readonly float $purchased,
         public readonly ?float $remaining = null,
+        public readonly ?SubscriptionCreditsNextExpiration $nextExpiration = null,
         public readonly ?float $plan = null,
         public readonly ?float $total = null,
     ) {}
@@ -24,6 +25,7 @@ class SubscriptionCredits implements \JsonSerializable
         }
         $values["included"] = $this->included;
         $values["purchased"] = $this->purchased;
+        $values["nextExpiration"] = $this->nextExpiration;
         if ($this->plan !== null) {
             $values["plan"] = $this->plan;
         }
@@ -43,6 +45,7 @@ class SubscriptionCredits implements \JsonSerializable
             included: $data["included"],
             purchased: $data["purchased"],
             remaining: $data["remaining"] ?? null,
+            nextExpiration: isset($data["next_expiration"]) ? SubscriptionCreditsNextExpiration::fromArray($data["next_expiration"]) : null,
             plan: $data["plan"] ?? null,
             total: $data["total"] ?? null,
         );
