@@ -9,7 +9,6 @@ use Commet\Enums\ConsumptionModel;
 use Commet\Enums\FeatureType;
 use Commet\Enums\SubscriptionStatus;
 use Commet\Enums\TransactionStatus;
-use Commet\Models\CreditPack;
 use Commet\Models\Customer;
 use Commet\Models\Feature;
 use Commet\Models\Plan;
@@ -257,29 +256,6 @@ class ModelsTest extends TestCase
         $this->assertTrue($quota->unlimited);
         $this->assertNull($quota->remaining);
         $this->assertNull($quota->asOf);
-    }
-
-    public function testCreditPackFromArray(): void
-    {
-        $pack = CreditPack::fromArray([
-            'id' => 'cp_100',
-            'name' => '100 Credits',
-            'credits' => 100,
-            'plan_ids' => [],
-            'price' => 999,
-            'object' => 'credit_pack',
-            'livemode' => false,
-            'currency' => 'USD',
-            'is_active' => true,
-            'created_at' => '2026-06-08T00:00:00Z',
-            'updated_at' => '2026-06-08T00:00:00Z',
-            'description' => 'Starter credit pack',
-        ]);
-
-        $this->assertSame('cp_100', $pack->id);
-        $this->assertSame(100, $pack->credits);
-        $this->assertSame(999, $pack->price);
-        $this->assertSame('Starter credit pack', $pack->description);
     }
 
     public function testTransactionFromArray(): void

@@ -1,5 +1,15 @@
 # Changelog
 
+## 9.16.0
+
+- Credit packs are retired. Customers buy credits by quantity at the plan's price per credit: `subscriptions->purchaseCredits` with `quantity`. A purchase with `creditPackId` is rejected with `credit_pack_not_found` and charges nothing.
+- `creditPacks->list`, `creditPacks->create`, `creditPacks->update` and `creditPacks->delete` are deprecated. `list` always returns an empty list. `create`, `update` and `delete` no longer take pack fields, return `null`, and the API answers them with `410 endpoint_deprecated`.
+- Removed: the `Models\CreditPack` class. `create` and `update` take only `$idempotencyKey` (and `update` the id): named pack arguments fail with an `Error`, and those calls already fail at the API.
+- The `credit_pack_unavailable` error no longer exists.
+- Plans return an empty `creditPacks` list for every country, `plans->updateDraft` only accepts an empty `creditPackPrices`, and the `credits.purchased` webhook's `creditPackName` reads `Credit purchase`.
+- The `CreateApiKeyParamsPermissions` constructor takes `$creditPack` last, after `$apiKey`. Named arguments are unaffected; code that passes the permissions positionally must move `$creditPack` to the end, or each permission from `$offer` on lands on the wrong resource.
+- The bundled docs match the current documentation.
+
 ## 9.15.0
 
 - `usage->check` and `featureAccess->get` answer for Commet when it does not answer: after the client's retries, a 5xx, a timeout or a network error returns `UsageCheckFallback` or `FeatureAccessFallback` (they extend `UsageCheck` and `FeatureAccess`), with `allowed` and `fallback` set to true plus the feature code (and the quantity) you sent, instead of throwing. A 4xx still throws.
