@@ -310,6 +310,11 @@ final class WebhookEvent
         return CreditsExpiredData::fromArray($this->data);
     }
 
+    public function asCreditsPurchaseExpired(): CreditsPurchaseExpiredData
+    {
+        return CreditsPurchaseExpiredData::fromArray($this->data);
+    }
+
     public function asBalanceGranted(): BalanceGrantedData
     {
         return BalanceGrantedData::fromArray($this->data);
@@ -333,6 +338,11 @@ final class WebhookEvent
     public function asBalanceExpired(): BalanceExpiredData
     {
         return BalanceExpiredData::fromArray($this->data);
+    }
+
+    public function asBalancePurchaseExpired(): BalancePurchaseExpiredData
+    {
+        return BalancePurchaseExpiredData::fromArray($this->data);
     }
 
     public function asQuotaThresholdReached(): QuotaThresholdReachedData

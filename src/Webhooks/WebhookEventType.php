@@ -61,11 +61,13 @@ final class WebhookEventType
     public const CREDITS_LOW = "credits.low";
     public const CREDITS_DEPLETED = "credits.depleted";
     public const CREDITS_EXPIRED = "credits.expired";
+    public const CREDITS_PURCHASE_EXPIRED = "credits.purchase_expired";
     public const BALANCE_GRANTED = "balance.granted";
     public const BALANCE_TOPPED_UP = "balance.topped_up";
     public const BALANCE_LOW = "balance.low";
     public const BALANCE_DEPLETED = "balance.depleted";
     public const BALANCE_EXPIRED = "balance.expired";
+    public const BALANCE_PURCHASE_EXPIRED = "balance.purchase_expired";
     public const QUOTA_THRESHOLD_REACHED = "quota.threshold_reached";
     public const QUOTA_EXCEEDED = "quota.exceeded";
     public const SEATS_UPDATED = "seats.updated";

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Commet\Webhooks;
 
-/** Fired when a customer buys a chosen quantity of credits through the API, an automatic top-up, or the customer portal and the payment succeeds. Purchased credits never expire — unlike plan credits, they survive period resets. Plan-included credit grants fire credits.granted instead. */
+/** Fired when a customer buys a chosen quantity of credits through the API, an automatic top-up, or the customer portal and the payment succeeds. Purchased credits survive period resets, unlike plan credits, and expire only when the plan sets a purchaseExpiry. Plan-included credit grants fire credits.granted instead. */
 final class CreditsPurchasedData
 {
     public function __construct(
@@ -14,6 +14,7 @@ final class CreditsPurchasedData
         public readonly string $invoiceNumber,
         public readonly string $creditPackName,
         public readonly float $credits,
+        public readonly ?string $expiresAt,
     ) {}
 
     /**
@@ -28,6 +29,7 @@ final class CreditsPurchasedData
             invoiceNumber: $data["invoiceNumber"],
             creditPackName: $data["creditPackName"],
             credits: $data["credits"],
+            expiresAt: $data["expiresAt"] ?? null,
         );
     }
 }

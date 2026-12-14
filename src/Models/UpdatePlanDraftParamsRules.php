@@ -21,6 +21,7 @@ class UpdatePlanDraftParamsRules implements \JsonSerializable
         public readonly ?string $planBalanceLimitInterval = null,
         public readonly ?bool $blockOnExhaustion = null,
         public readonly ?bool $purchasesEnabled = null,
+        public readonly ?UpdatePlanDraftParamsRulesPurchaseExpiry $purchaseExpiry = null,
         public readonly ?int $creditPurchaseUnitPrice = null,
         public readonly ?int $creditPurchaseMinimum = null,
         public readonly ?int $topUpMinimum = null,
@@ -75,6 +76,9 @@ class UpdatePlanDraftParamsRules implements \JsonSerializable
         if ($this->purchasesEnabled !== null) {
             $values["purchasesEnabled"] = $this->purchasesEnabled;
         }
+        if ($this->purchaseExpiry !== null) {
+            $values["purchaseExpiry"] = $this->purchaseExpiry;
+        }
         if ($this->creditPurchaseUnitPrice !== null) {
             $values["creditPurchaseUnitPrice"] = $this->creditPurchaseUnitPrice;
         }
@@ -113,6 +117,7 @@ class UpdatePlanDraftParamsRules implements \JsonSerializable
             planBalanceLimitInterval: $data["plan_balance_limit_interval"] ?? null,
             blockOnExhaustion: $data["block_on_exhaustion"] ?? null,
             purchasesEnabled: $data["purchases_enabled"] ?? null,
+            purchaseExpiry: isset($data["purchase_expiry"]) ? UpdatePlanDraftParamsRulesPurchaseExpiry::fromArray($data["purchase_expiry"]) : null,
             creditPurchaseUnitPrice: $data["credit_purchase_unit_price"] ?? null,
             creditPurchaseMinimum: $data["credit_purchase_minimum"] ?? null,
             topUpMinimum: $data["top_up_minimum"] ?? null,
