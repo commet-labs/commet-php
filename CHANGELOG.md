@@ -1,5 +1,12 @@
 # Changelog
 
+## 9.18.0
+
+- Markets and price variants are retired. `markets->get`, `list`, `create`, `update` and `delete` are deprecated: `list` returns an empty list, `get` returns 404, and `create`, `update` and `delete` send no body and return 410. `create` and `update` take only the idempotency key.
+- `marketPrices` and `inheritsFromPriceId` on `plans->addPrice` and `plans->updatePrice` are deprecated. Plan prices return `inheritsFromPriceId` null and an empty `marketPrices`.
+- `CreateApiKeyParamsPermissions` takes `$marketGroup` as its last parameter, after `$creditPack`.
+- The bundled docs match the current documentation.
+
 ## 9.17.0
 
 - Purchased credits and loaded balance can expire a number of months after each purchase. `plans->create`, `plans->update` and `plans->updateDraft` (`rules.purchaseExpiry`) take `purchaseExpiry` with `count`, from 1 to 120, and `interval` `'month'`. `Plan` returns `purchaseExpiry`, null when purchases never expire.
