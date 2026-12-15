@@ -46,7 +46,7 @@ class HttpClientTest extends TestCase
         $actual = json_decode($encoded, true, 512, JSON_THROW_ON_ERROR);
         $this->assertSame([
             'plan_group' => ['read'], 'promo_code' => ['read', 'write'],
-            'market_group' => ['read'], 'test_clock' => ['write'], 'api_key' => ['read'], 'credit_pack' => ['write'],
+            'test_clock' => ['write'], 'api_key' => ['read'], 'credit_pack' => ['write'], 'market_group' => ['read'],
         ], $actual['permissions']);
         $this->assertSame(30, $actual['expiresInDays']);
         $this->assertArrayHasKey('durationDays', $actual);

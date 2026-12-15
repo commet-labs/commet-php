@@ -30,8 +30,6 @@ class CreateApiKeyParamsPermissions implements \JsonSerializable
         /** @var string[]|null */
         public readonly ?array $promoCode = null,
         /** @var string[]|null */
-        public readonly ?array $marketGroup = null,
-        /** @var string[]|null */
         public readonly ?array $payment = null,
         /** @var string[]|null */
         public readonly ?array $transaction = null,
@@ -45,6 +43,8 @@ class CreateApiKeyParamsPermissions implements \JsonSerializable
         public readonly ?array $apiKey = null,
         /** @var string[]|null */
         public readonly ?array $creditPack = null,
+        /** @var string[]|null */
+        public readonly ?array $marketGroup = null,
     ) {}
 
     public function jsonSerialize(): object
@@ -83,9 +83,6 @@ class CreateApiKeyParamsPermissions implements \JsonSerializable
         if ($this->promoCode !== null) {
             $values["promo_code"] = $this->promoCode;
         }
-        if ($this->marketGroup !== null) {
-            $values["market_group"] = $this->marketGroup;
-        }
         if ($this->payment !== null) {
             $values["payment"] = $this->payment;
         }
@@ -107,6 +104,9 @@ class CreateApiKeyParamsPermissions implements \JsonSerializable
         if ($this->creditPack !== null) {
             $values["credit_pack"] = $this->creditPack;
         }
+        if ($this->marketGroup !== null) {
+            $values["market_group"] = $this->marketGroup;
+        }
         return (object) $values;
     }
 
@@ -127,7 +127,6 @@ class CreateApiKeyParamsPermissions implements \JsonSerializable
             addon: $data["addon"] ?? null,
             offer: $data["offer"] ?? null,
             promoCode: $data["promo_code"] ?? null,
-            marketGroup: $data["market_group"] ?? null,
             payment: $data["payment"] ?? null,
             transaction: $data["transaction"] ?? null,
             payout: $data["payout"] ?? null,
@@ -135,6 +134,7 @@ class CreateApiKeyParamsPermissions implements \JsonSerializable
             organization: $data["organization"] ?? null,
             apiKey: $data["api_key"] ?? null,
             creditPack: $data["credit_pack"] ?? null,
+            marketGroup: $data["market_group"] ?? null,
         );
     }
 }

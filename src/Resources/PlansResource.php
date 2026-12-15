@@ -678,7 +678,7 @@ class PlansResource
     }
 
     /**
-     * Update a base price or market price variant. Removing a base market override is rejected while a variant depends on it. Offer terms are managed through Offers.
+     * Update a plan price. Offer terms are managed through Offers.
      * @param array<string, mixed>|null $metadata
      * @param UpdatePlanPriceParamsMarketPricesItem[]|null $marketPrices
      * @return PlanPrice
@@ -738,7 +738,7 @@ class PlansResource
     }
 
     /**
-     * Add a base price or a selectable market price variant. Variants inherit their base price outside the markets they override. Configure introductory and promotional benefits through Offers.
+     * Add a price for a billing interval. Configure introductory and promotional benefits through Offers.
      * @param array<string, mixed>|null $metadata
      * @param AddPlanPriceParamsMarketPricesItem[]|null $marketPrices
      * @return PlanPrice

@@ -263,7 +263,6 @@ Generated from Commet API version `2026-08-27`.
 - `addon` (`array`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 - `offer` (`array`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 - `promo_code` (`array`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
-- `market_group` (`array`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 - `payment` (`array`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 - `transaction` (`array`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 - `payout` (`array`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
@@ -271,6 +270,7 @@ Generated from Commet API version `2026-08-27`.
 - `organization` (`array`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 - `api_key` (`array`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 - `credit_pack` (`array`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
+- `market_group` (`array`, optional) — Empty for no access, `read` to read, or `read` and `write`, in either order, to read and write. `write` requires `read`.
 
 ### CreateCustomerParamsAddress
 
@@ -1801,9 +1801,9 @@ Discriminator: `type`
 - `includedBalance` (`int | null`, required)
 - `includedCredits` (`int | null`, required)
 - `offerId` (`string | null`, required) — Automatic introductory offer for this price.
-- `inheritsFromPriceId` (`string | null`, required) — Public base price ID for a market price variant, or null for a base price.
+- `inheritsFromPriceId` (`string | null`, required) — Deprecated. Always null.
 - `metadata` (`array`, required) — Application metadata. Variant display names may use metadata.name.
-- `marketPrices` (`array`, required) — Country-market overrides. Variants inherit their base price for every market not listed.
+- `marketPrices` (`array`, required) — Deprecated. Always empty.
 - `createdAt` (`string`, required)
 - `updatedAt` (`string`, required)
 - `object` (`string`, required)
@@ -1826,9 +1826,9 @@ Discriminator: `type`
 - `includedBalance` (`int | null`, required)
 - `includedCredits` (`int | null`, required)
 - `offerId` (`string | null`, required) — Automatic introductory offer for this price. Pass a Promotional Offer ID when creating a subscription to override it.
-- `inheritsFromPriceId` (`string | null`, required) — Public base price ID for a market price variant, or null for a base price.
+- `inheritsFromPriceId` (`string | null`, required) — Deprecated. Always null.
 - `metadata` (`array`, required) — Application metadata. Variant display names may use metadata.name.
-- `marketPrices` (`array`, required) — Country-market overrides. An empty array means currency pricing and then the global USD price remain the fallback.
+- `marketPrices` (`array`, required) — Deprecated. Always empty.
 - `regionalPrices` (`array`, required)
 
 ### PlanPricesItemMarketPricesItem
