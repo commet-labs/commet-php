@@ -29,6 +29,7 @@ final class WebhookEventType
     public const TRIAL_CONVERTED = "trial.converted";
     public const TRIAL_EXPIRED = "trial.expired";
     public const TRIAL_WILL_END = "trial.will_end";
+    public const TRIAL_EXTENDED = "trial.extended";
     public const TRIAL_CHECKOUT_READY = "trial.checkout_ready";
     public const CHECKOUT_READY = "checkout.ready";
     public const PAYMENT_RECEIVED = "payment.received";
@@ -75,7 +76,6 @@ final class WebhookEventType
     public const ADDON_ACTIVATED = "addon.activated";
     public const ADDON_DEACTIVATED = "addon.deactivated";
     public const USAGE_RECORDED = "usage.recorded";
-    public const PAYOUT_AVAILABLE = "payout.available";
     public const PAYOUT_CREATED = "payout.created";
     public const PAYOUT_PAID = "payout.paid";
     public const PAYOUT_FAILED = "payout.failed";
