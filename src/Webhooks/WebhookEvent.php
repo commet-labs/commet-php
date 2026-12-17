@@ -150,6 +150,11 @@ final class WebhookEvent
         return TrialWillEndData::fromArray($this->data);
     }
 
+    public function asTrialExtended(): TrialExtendedData
+    {
+        return TrialExtendedData::fromArray($this->data);
+    }
+
     public function asTrialCheckoutReady(): TrialCheckoutReadyData
     {
         return TrialCheckoutReadyData::fromArray($this->data);
@@ -378,11 +383,6 @@ final class WebhookEvent
     public function asUsageRecorded(): UsageRecordedData
     {
         return UsageRecordedData::fromArray($this->data);
-    }
-
-    public function asPayoutAvailable(): PayoutAvailableData
-    {
-        return PayoutAvailableData::fromArray($this->data);
     }
 
     public function asPayoutCreated(): PayoutCreatedData

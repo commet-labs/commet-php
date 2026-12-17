@@ -1,5 +1,12 @@
 # Changelog
 
+## 9.19.0
+
+- A running trial can be extended: `subscriptions->extendTrial` with `$trialEndsAt` moves its end to a later date, at most 730 days from now. Nothing is charged until the new date.
+- New webhook event `trial.extended` (`WebhookEventType::TRIAL_EXTENDED`), with `TrialExtendedData` and `asTrialExtended()`.
+- Removed: the `payout.available` webhook event, with `WebhookEventType::PAYOUT_AVAILABLE`, `PayoutAvailableData` and `asPayoutAvailable()`. The event was never sent.
+- The bundled docs match the current documentation.
+
 ## 9.18.0
 
 - Markets and price variants are retired. `markets->get`, `list`, `create`, `update` and `delete` are deprecated: `list` returns an empty list, `get` returns 404, and `create`, `update` and `delete` send no body and return 410. `create` and `update` take only the idempotency key.
