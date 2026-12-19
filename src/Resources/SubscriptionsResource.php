@@ -214,6 +214,7 @@ class SubscriptionsResource
         ?string $successUrl = null,
         ?string $offerId = null,
         ?string $promoCode = null,
+        ?int $customTrialDays = null,
         ?string $newPlanId = null,
         ?string $planCode = null,
         ?string $planVersionId = null,
@@ -226,6 +227,7 @@ class SubscriptionsResource
                 "success_url" => $successUrl,
                 "offer_id" => $offerId,
                 "promo_code" => $promoCode,
+                "custom_trial_days" => $customTrialDays,
                 "new_plan_id" => $newPlanId,
                 "plan_code" => $planCode,
                 "plan_version_id" => $planVersionId,
@@ -488,7 +490,7 @@ class SubscriptionsResource
     }
 
     /**
-     * Preview proration details for an immediate plan change without applying it. Free-to-paid changes are never scheduled and the change-plan endpoint returns hosted checkout for them, except a change without offerId or promoCode to a price whose free trial needs no payment method, for a customer who never had that plan: it starts the trial at once, so the preview reports nothing due today. For paid plans, interval direction takes precedence: a longer interval is immediate and a shorter interval is scheduled. When the interval is unchanged, a higher-sort-order plan is immediate and a lower-sort-order plan is scheduled. A paid-to-free change is always scheduled. Returns credit, charge, and net amount. The target plan must belong to the same plan group as the current plan, otherwise a 400 with code `plans_not_in_same_group` is returned. A change between two free plans has nothing to prorate and returns a zero-amount estimate. Scheduled changes return a 400 with code `plan_change_scheduled`; apply those via the change-plan endpoint. Pass offerId to quote the destination plan with an Offer, or promoCode to quote it with the Offer of a promo code validated with the checkout's rules.
+     * Preview proration details for an immediate plan change without applying it. Free-to-paid changes are never scheduled and the change-plan endpoint returns hosted checkout for them, except a change without offerId or promoCode to a price whose free trial needs no payment method, for a customer who never had that plan: it starts the trial at once, so the preview reports nothing due today. A free-to-paid change with customTrialDays above 0 starts a trial too and also reports nothing due today. For paid plans, interval direction takes precedence: a longer interval is immediate and a shorter interval is scheduled. When the interval is unchanged, a higher-sort-order plan is immediate and a lower-sort-order plan is scheduled. A paid-to-free change is always scheduled. Returns credit, charge, and net amount. The target plan must belong to the same plan group as the current plan, otherwise a 400 with code `plans_not_in_same_group` is returned. A change between two free plans has nothing to prorate and returns a zero-amount estimate. Scheduled changes return a 400 with code `plan_change_scheduled`; apply those via the change-plan endpoint. Pass offerId to quote the destination plan with an Offer, or promoCode to quote it with the Offer of a promo code validated with the checkout's rules.
      * @return PreviewChange
      */
     public function previewChange(
@@ -496,6 +498,7 @@ class SubscriptionsResource
         ?string $billingInterval = null,
         ?string $offerId = null,
         ?string $promoCode = null,
+        ?int $customTrialDays = null,
         ?string $planId = null,
         ?string $planCode = null,
         ?string $planVersionId = null,
@@ -507,6 +510,7 @@ class SubscriptionsResource
                 "billing_interval" => $billingInterval,
                 "offer_id" => $offerId,
                 "promo_code" => $promoCode,
+                "custom_trial_days" => $customTrialDays,
                 "plan_id" => $planId,
                 "plan_code" => $planCode,
                 "plan_version_id" => $planVersionId,
