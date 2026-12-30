@@ -19,6 +19,8 @@ class PreviewChange implements \JsonSerializable
         public readonly array $deactivatedAddons,
         public readonly string $object,
         public readonly bool $livemode,
+        public readonly ?int $currentPlanOverage = null,
+        public readonly ?int $newPlanExtraSeats = null,
         public readonly ?PreviewChangeOfferApplication $offerApplication = null,
     ) {}
 
@@ -28,6 +30,12 @@ class PreviewChange implements \JsonSerializable
         $values["currency"] = $this->currency;
         $values["currentPlanCredit"] = $this->currentPlanCredit;
         $values["newPlanCharge"] = $this->newPlanCharge;
+        if ($this->currentPlanOverage !== null) {
+            $values["currentPlanOverage"] = $this->currentPlanOverage;
+        }
+        if ($this->newPlanExtraSeats !== null) {
+            $values["newPlanExtraSeats"] = $this->newPlanExtraSeats;
+        }
         $values["estimatedTotal"] = $this->estimatedTotal;
         $values["effectiveDate"] = $this->effectiveDate;
         $values["daysRemaining"] = $this->daysRemaining;
@@ -59,6 +67,8 @@ class PreviewChange implements \JsonSerializable
             deactivatedAddons: array_map(fn(array $item) => PreviewChangeDeactivatedAddonsItem::fromArray($item), $data["deactivated_addons"]),
             object: $data["object"],
             livemode: $data["livemode"],
+            currentPlanOverage: $data["current_plan_overage"] ?? null,
+            newPlanExtraSeats: $data["new_plan_extra_seats"] ?? null,
             offerApplication: isset($data["offer_application"]) ? PreviewChangeOfferApplication::fromArray($data["offer_application"]) : null,
         );
     }

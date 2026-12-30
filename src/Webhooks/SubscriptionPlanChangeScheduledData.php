@@ -6,7 +6,7 @@ namespace Commet\Webhooks;
 
 use Commet\Models\WebhookPlanRef;
 
-/** Fired when a plan change (downgrade or shorter interval) is scheduled for the end of the billing period. The subscription stays on the current plan until effectiveAt, when subscription.plan_changed fires. */
+/** Fired when a change of plan or billing interval is scheduled for the end of the billing period, because the change waits by itself (a downgrade or a shorter interval) or because the request asked for period_end. The subscription stays on the current plan until effectiveAt, when subscription.plan_changed fires. */
 final class SubscriptionPlanChangeScheduledData
 {
     public function __construct(
